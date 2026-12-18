@@ -1,6 +1,6 @@
 /* Varanda Gospel — extração automática das partes do site (Render)
    O GitHub não aceita enviar o site inteiro de uma vez (áudios ~119 MB),
-   por isso o site é enviado em zips pequenos (part1..part21) na raiz
+   por isso o site é enviado em zips pequenos (part1..part10 e part22) na raiz
    do repositório. Este script extrai cada zip presente para as pastas
    certas (public/index.html, public/audio/...) — sem nenhum passo manual.
    - Roda no build do Render (`npm run build`) e de novo antes de o
@@ -41,19 +41,20 @@ const PARTS = [
   'part8-audio-livros-d.zip',
   'part9-audio-animacoes-a.zip',
   'part10-audio-animacoes-b.zip',
-  'part11-biblia-genesis-1.zip',
-  'part12-biblia-genesis-2.zip',
-  'part13-biblia-genesis-3.zip',
-  'part14-biblia-genesis-4.zip',
-  'part15-biblia-genesis-5.zip',
-  'part16-biblia-genesis-6.zip',
-  'part17-biblia-exodo-1.zip',
-  'part18-biblia-exodo-2.zip',
-  'part19-biblia-exodo-3.zip',
-  'part20-biblia-exodo-4.zip',
-  'part21-biblia-exodo-5.zip',
   'part22-noe-historia.zip',
 ];
+
+// Bíblia falada por capítulo: removida por ordem do Profeta Mateus
+// (2026-12-18). Mesmo se part11–part21 ainda estiverem na raiz do
+// repositório, nunca extrair — o capítulo fica normal, sem áudio.
+const EXCLUDED_PARTS = new Set([
+  'part11-biblia-genesis-1.zip','part12-biblia-genesis-2.zip',
+  'part13-biblia-genesis-3.zip','part14-biblia-genesis-4.zip',
+  'part15-biblia-genesis-5.zip','part16-biblia-genesis-6.zip',
+  'part17-biblia-exodo-1.zip','part18-biblia-exodo-2.zip',
+  'part19-biblia-exodo-3.zip','part20-biblia-exodo-4.zip',
+  'part21-biblia-exodo-5.zip',
+]);
 
 // Arquivos da raiz que nunca vêm do zip (o servidor em execução).
 const PROTECTED_ROOT_FILES = new Set([
@@ -177,7 +178,7 @@ function extractParts() {
   // junto com o zip esperado correspondente.
   const wanted = [...PARTS];
   for (const f of fs.readdirSync(ROOT)) {
-    if (/^part\d+.*\.zip$/i.test(f) && !wanted.includes(f) && !isNumberedVariant(f)) wanted.push(f);
+    if (/^part\d+.*\.zip$/i.test(f) && !wanted.includes(f) && !EXCLUDED_PARTS.has(f) && !/^part(1[1-9]|2[01])\b/i.test(f) && !isNumberedVariant(f)) wanted.push(f);
   }
 
   for (const zipName of wanted) {
