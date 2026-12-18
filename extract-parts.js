@@ -1,6 +1,6 @@
 /* Varanda Gospel — extração automática das partes do site (Render)
    O GitHub não aceita enviar o site inteiro de uma vez (áudios ~119 MB),
-   por isso o site é enviado em 10 zips pequenos (part1..part10) na raiz
+   por isso o site é enviado em zips pequenos (part1..part21) na raiz
    do repositório. Este script extrai cada zip presente para as pastas
    certas (public/index.html, public/audio/...) — sem nenhum passo manual.
    - Roda no build do Render (`npm run build`) e de novo antes de o
@@ -47,6 +47,12 @@ const PARTS = [
   'part14-biblia-genesis-4.zip',
   'part15-biblia-genesis-5.zip',
   'part16-biblia-genesis-6.zip',
+  'part17-biblia-exodo-1.zip',
+  'part18-biblia-exodo-2.zip',
+  'part19-biblia-exodo-3.zip',
+  'part20-biblia-exodo-4.zip',
+  'part21-biblia-exodo-5.zip',
+  'part22-noe-historia.zip',
 ];
 
 // Arquivos da raiz que nunca vêm do zip (o servidor em execução).
@@ -180,7 +186,7 @@ function extractParts() {
       result.missing.push(zipName);
       console.log('[extracao] AVISO: ' + zipName + ' não encontrado na raiz do repositório — continuando sem ele.');
       if (zipName === 'part10-audio-animacoes-b.zip') {
-        console.log('[extracao] AVISO: sem a part10, faltam os áudios anim-criacao, anim-daniel, anim-aguas e anim-tempestade; o site usa a voz do aparelho nessas 4 animações.');
+        console.log('[extracao] AVISO: sem a part10, faltam os áudios anim-criacao, anim-daniel, anim-aguas e anim-tempestade; essas 4 animações mostram o aviso de áudio gravado sendo preparado (sem voz robótica).');
       }
       continue;
     }
